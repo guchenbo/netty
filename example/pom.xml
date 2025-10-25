@@ -21,7 +21,7 @@
   <parent>
     <groupId>io.netty</groupId>
     <artifactId>netty-parent</artifactId>
-    <version>4.1.101.Final-SNAPSHOT</version>
+    <version>4.1.100.Final</version>
   </parent>
 
   <artifactId>netty-example</artifactId>
@@ -245,6 +245,32 @@
             ${argLine.example}
             ${exampleClass}
           </commandlineArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>2.10</version>
+        <executions>
+          <execution>
+            <id>analyze</id>
+            <phase>package</phase>
+            <goals>
+              <goal>analyze</goal>
+            </goals>
+            <inherited>false</inherited>
+          </execution>
+          <execution>
+            <id>copy</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <inherited>false</inherited>
+          </execution>
+        </executions>
+        <configuration>
+          <includeScope>compile</includeScope>
         </configuration>
       </plugin>
     </plugins>
